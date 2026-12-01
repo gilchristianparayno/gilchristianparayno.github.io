@@ -9,7 +9,7 @@
 <meta property="og:description" content="User-centered web and mobile product design: user flows, wireframes, high-fidelity UI, prototypes and design systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   // Apply saved theme before paint to avoid a flash
   (function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
@@ -27,6 +27,7 @@
     --accent-3: #0891b2;
     --accent-4: #059669;
     --accent-soft: #ede9fe;
+    --c-purple: #6d3fe0; --c-blue: #2563eb; --c-cyan: #0891b2; --c-green: #059669;
     --on-accent: #ffffff;
     --shadow: 0 1px 2px rgba(23,21,31,.04), 0 8px 24px rgba(23,21,31,.06);
     --shadow-lg: 0 2px 4px rgba(23,21,31,.05), 0 24px 48px rgba(106,75,196,.16);
@@ -38,6 +39,7 @@
   :root[data-theme="dark"] {
     --bg: #111018; --surface: #1a1824; --text: #f1eff8; --muted: #a9a4bd; --line: #2c2939;
     --accent: #a78bfa; --accent-2: #60a5fa; --accent-3: #22d3ee; --accent-4: #34d399; --accent-soft: #231f3a; --on-accent: #111018;
+    --c-purple: #a78bfa; --c-blue: #60a5fa; --c-cyan: #22d3ee; --c-green: #34d399;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 24px 48px rgba(0,0,0,.45);
     color-scheme: dark;
@@ -46,6 +48,7 @@
     :root:not([data-theme="light"]) {
       --bg: #111018; --surface: #1a1824; --text: #f1eff8; --muted: #a9a4bd; --line: #2c2939;
       --accent: #a78bfa; --accent-2: #60a5fa; --accent-3: #22d3ee; --accent-4: #34d399; --accent-soft: #231f3a; --on-accent: #111018;
+    --c-purple: #a78bfa; --c-blue: #60a5fa; --c-cyan: #22d3ee; --c-green: #34d399;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
       --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 24px 48px rgba(0,0,0,.45);
       color-scheme: dark;
@@ -55,7 +58,10 @@
   html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--bg); color: var(--text);
+    background-color: var(--bg); color: var(--text);
+    /* Design-canvas dot grid across the whole page */
+    background-image: radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1.4px);
+    background-size: 24px 24px;
     line-height: 1.6; -webkit-font-smoothing: antialiased;
     transition: background-color .4s ease, color .4s ease;
     overflow-x: hidden;
@@ -64,6 +70,9 @@
   img { display: block; max-width: 100%; }
   button { font: inherit; color: inherit; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  :root { --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --sel: var(--accent-2); }
+  h1, h2, .logo, .stat strong, .card h3, .job .company, .marquee-track span { font-family: var(--display); }
+  .mono { font-family: var(--mono); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   ::selection { background: var(--accent); color: var(--on-accent); }
 
@@ -85,7 +94,7 @@
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
   .logo { font-weight: 800; letter-spacing: -.02em; font-size: 18px; display: inline-flex; align-items: center; gap: 2px; }
   .logo .mark { color: var(--accent); display: inline-block; transition: transform .4s var(--ease); }
-  .logo:hover .mark { transform: translateY(-4px) scale(1.4); }
+  .logo:hover .mark { transform: rotate(90deg) scale(1.15); }
   .nav-right { display: flex; align-items: center; gap: 20px; }
   .nav ul { display: flex; gap: 4px; list-style: none; font-size: 15px; position: relative; }
   .nav ul a { display: block; padding: 6px 12px; border-radius: 999px; color: var(--muted); transition: color .2s ease; position: relative; z-index: 1; }
@@ -203,13 +212,13 @@
   }
   .grid-bg {
     position: absolute; inset: 0;
-    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 56px 56px; opacity: .5;
+    background-image: radial-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1.2px, transparent 1.6px);
+    background-size: 24px 24px; opacity: .7;
     animation: pan 6s linear infinite;
     mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
   }
-  @keyframes pan { to { background-position: 56px 56px; } }
+  @keyframes pan { to { background-position: 24px 24px; } }
   @keyframes float {
     0%,100% { transform: translate(0,0) scale(1); }
     33% { transform: translate(-110px,70px) scale(1.15); }
@@ -228,8 +237,115 @@
   @keyframes ping { 75%,100% { transform: scale(2.6); opacity: 0; } }
   .hero h1 {
     font-size: clamp(40px, 7vw, 76px); line-height: 1.08; letter-spacing: -.035em;
-    font-weight: 800; margin: 24px 0 20px; max-width: 920px;
+    font-weight: 800; margin: 0; max-width: 920px;
   }
+
+  /* ---- Design-canvas details ---- */
+  /* Selection box around the headline, like a selected layer */
+  .sel { position: relative; display: inline-block; max-width: 100%; padding: 8px 12px; margin: 40px 0 22px -13px; }
+  .sel-box { position: absolute; inset: 0; border: 1.5px solid var(--sel); pointer-events: none;
+    clip-path: inset(0 100% 100% 0); animation: draw 1s var(--ease) 1.1s forwards; }
+  @keyframes draw { 50% { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .sel-box i { position: absolute; width: 9px; height: 9px; background: var(--bg); border: 1.5px solid var(--sel); }
+  .sel-box i:nth-child(1) { left: -5px; top: -5px; } .sel-box i:nth-child(2) { right: -5px; top: -5px; }
+  .sel-box i:nth-child(3) { left: -5px; bottom: -5px; } .sel-box i:nth-child(4) { right: -5px; bottom: -5px; }
+  .tag-label {
+    position: absolute; font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1; white-space: nowrap;
+    background: var(--sel); color: #fff; padding: 4px 7px; border-radius: 4px;
+    opacity: 0; animation: fadeUp .5s var(--ease) forwards; pointer-events: none;
+  }
+  .sel .layer { left: -1px; top: -24px; animation-delay: 1.7s; border-radius: 4px 4px 4px 0; }
+  .sel .dims { left: 50%; bottom: -26px; translate: -50% 0; animation-delay: 1.9s; }
+  @media (max-width: 640px) { .sel { margin-left: -8px; padding: 6px 8px; } .sel .dims { display: none; } }
+
+  /* Redline measurement between the buttons and the stats */
+  .redline { position: absolute; left: 0; top: -64px; height: 64px; width: 1px; background: var(--accent-4); opacity: 0; animation: fadeUp .6s var(--ease) 2.2s forwards; }
+  .redline::before, .redline::after { content: ""; position: absolute; left: -4px; width: 9px; height: 1px; background: var(--accent-4); }
+  .redline::before { top: 0; } .redline::after { bottom: 0; }
+  .redline span { position: absolute; left: 8px; top: 50%; translate: 0 -50%; font-family: var(--mono); font-size: 11px; background: var(--accent-4); color: #fff; padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 640px) { .redline { display: none; } }
+
+  /* Multiplayer cursors */
+  .cursor { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; display: flex; align-items: flex-start; gap: 2px;
+    transition: transform 1.8s cubic-bezier(.45,.05,.25,1), opacity .4s ease; will-change: transform; }
+  .cursor svg { width: 20px; height: 20px; flex-shrink: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
+  .cursor .name { margin-top: 16px; font-size: 12px; font-weight: 600; color: #fff; padding: 3px 8px; border-radius: 4px 999px 999px 999px; white-space: nowrap; }
+  .cursor.you { transition: opacity .3s ease; opacity: 0; }
+  .cursor.you svg path { fill: var(--accent-3); }
+  .cursor.you .name { background: var(--accent-3); color: #06262d; }
+  .hero:hover .cursor.you.on { opacity: 1; }
+  @media (max-width: 760px), (hover: none) { .cursor { display: none; } }
+
+  /* Hero content sits above dropped shapes */
+  .hero > .wrap { position: relative; z-index: 1; }
+
+  /* Click-to-drop shapes on the hero canvas */
+  .drop { position: absolute; z-index: 0; pointer-events: none; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); }
+  .drop i { position: absolute; inset: 0; background: var(--c); opacity: .9; }
+  .drop.circle i { border-radius: 50%; }
+  .drop.square i { border-radius: 22%; }
+  .drop.tri i { clip-path: polygon(50% 4%, 96% 92%, 4% 92%); }
+  .drop.star i { clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+  .drop::before { content: ""; position: absolute; inset: -5px; border: 1.5px solid var(--sel); }
+  .drop.plain::before, .drop.plain b { opacity: 0; transition: opacity .4s ease; }
+  .drop b { position: absolute; left: 50%; top: calc(100% + 9px); translate: -50% 0; font: 500 10px/1 var(--mono); background: var(--sel); color: #fff; padding: 3px 6px; border-radius: 4px; white-space: nowrap; }
+
+  /* Draggable stickers on the hero canvas (wide screens) */
+  .stickers { display: none; }
+  @media (min-width: 1240px) and (hover: hover) { .stickers { display: block; } }
+  .sticker {
+    position: absolute; z-index: 6; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+    rotate: calc(var(--r, 0deg) + var(--tilt, 0deg));
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-lg);
+    transition: rotate .35s var(--ease), box-shadow .2s ease, scale .2s var(--ease);
+    animation: stickIn .7s var(--ease) var(--in, 2s) both, bob var(--dur, 7s) ease-in-out var(--in, 2s) infinite;
+  }
+  .sticker:hover { scale: 1.03; }
+  .sticker.dragging { cursor: grabbing; scale: 1.07; transition: box-shadow .2s ease, scale .2s var(--ease); animation-play-state: paused; box-shadow: 0 30px 60px -12px rgba(23,21,31,.35); }
+  @keyframes stickIn { from { opacity: 0; scale: .4; } }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  .sticker .st-head { display: block; font: 500 10.5px/1 var(--mono); color: var(--muted); margin-bottom: 10px; letter-spacing: .02em; }
+  .sticker.palette { --r: -4deg; --in: 2.1s; --dur: 7s; top: 96px; right: 4%; }
+  .swatches { display: flex; gap: 8px; }
+  .swatches button { width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer; background: var(--c); box-shadow: 0 0 0 2px var(--surface), 0 0 0 2px transparent; transition: box-shadow .2s ease, transform .25s var(--ease); }
+  .swatches button:hover { transform: scale(1.15); }
+  .swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--c); }
+  .sticker.note { --r: 5deg; --in: 2.4s; --dur: 8s; top: 300px; right: 7%; width: 168px; padding: 16px;
+    background: color-mix(in srgb, var(--c-green) 22%, var(--surface)); border-color: color-mix(in srgb, var(--c-green) 35%, var(--line)); border-radius: 4px 4px 18px 4px; }
+  .sticker.note p { font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1.25; }
+  .sticker.note small { display: block; margin-top: 8px; font: 500 10.5px/1.3 var(--mono); color: var(--muted); }
+  .sticker.switch { --r: -2deg; --in: 2.7s; --dur: 9s; top: 470px; right: 3%; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; }
+  .sticker.switch .lbl { font-size: 13px; font-weight: 600; }
+  .sw { width: 44px; height: 26px; border-radius: 999px; border: 0; cursor: pointer; padding: 3px; background: var(--line); transition: background .3s ease; }
+  .sw::after { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .35s var(--ease); }
+  .sw[aria-checked="true"] { background: var(--accent); }
+  .sw[aria-checked="true"]::after { transform: translateX(18px); }
+
+  /* Scrambling section headings */
+  .block h2 .sc { color: var(--accent); }
+
+  /* Reactions + local time in the contact card */
+  .react { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 36px; }
+  .react .react-label { font: 500 12px/1 var(--mono); color: #a9a4bd; margin-right: 6px; }
+  .react button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(241,239,248,.18); background: rgba(241,239,248,.06); font-size: 20px; cursor: pointer; transition: transform .25s var(--ease), background .2s ease, border-color .2s ease; }
+  .react button:hover { transform: translateY(-3px) scale(1.1); background: rgba(241,239,248,.12); border-color: rgba(241,239,248,.35); }
+  .react button:active { transform: scale(.9); }
+  .contact p.local-time { margin: 22px auto 0; font: 500 13px/1.4 var(--mono); color: #a9a4bd; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .local-time .live { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: live 2s ease-out infinite; }
+  @keyframes live { 70% { box-shadow: 0 0 0 8px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+  .local-time b { color: #f1eff8; font-weight: 600; }
+  .fx { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; }
+
+  /* Comment pin */
+  .comment { position: absolute; right: 24px; bottom: 120px; z-index: 4; display: flex; align-items: flex-end; gap: 10px;
+    opacity: 0; transform: scale(.6); transform-origin: bottom left; animation: pop .6s var(--ease) 3s forwards; }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  .comment .pin { width: 36px; height: 36px; border-radius: 50% 50% 50% 4px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; box-shadow: var(--shadow); flex-shrink: 0; }
+  .comment .bubble { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow-lg); max-width: 230px; font-size: 13px; }
+  .comment .bubble b { display: block; font-size: 12px; margin-bottom: 2px; }
+  .comment .bubble small { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .comment kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--bg); }
+  @media (max-width: 1100px) { .comment { display: none; } }
   .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
   .hero h1 .w > span { display: inline-block; transform: translateY(110%); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 150ms); }
   @keyframes rise { to { transform: none; } }
@@ -247,7 +363,7 @@
   @keyframes blink { 50% { opacity: 0; } }
   .hero p.lede { font-size: clamp(17px, 2vw, 19px); color: var(--muted); max-width: 680px; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .stats { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .stats { position: relative; display: flex; flex-wrap: wrap; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
   .stat strong { display: block; font-size: 36px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .stat > span { color: var(--muted); font-size: 14px; }
   .fade-up { opacity: 0; transform: translateY(16px); animation: fadeUp .8s var(--ease) forwards; animation-delay: var(--d, 0s); }
@@ -271,7 +387,11 @@
 
   /* Sections */
   section.block { padding: 88px 0; }
-  .eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  /* Section labels styled like frame names on a design canvas */
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+  .eyebrow::before { content: "#"; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .eyebrow b { color: var(--text); font-weight: 600; }
+  .eyebrow .size { color: var(--muted); opacity: .7; }
   .block h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.03em; line-height: 1.15; margin: 10px 0 16px; }
   .block .intro { color: var(--muted); max-width: 620px; font-size: 17px; }
   .head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
@@ -302,7 +422,14 @@
     transition: transform .5s var(--ease), border-color .3s ease, box-shadow .4s ease, opacity .4s ease;
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0));
   }
-  .card:hover { --ty: -6px; border-color: var(--accent); box-shadow: var(--shadow-lg); }
+  .card:hover { --ty: -6px; border-color: var(--sel); box-shadow: var(--shadow-lg); outline: 1.5px solid var(--sel); outline-offset: 4px; }
+  /* "Inspect" label on hover, like hovering a component */
+  .card .comp {
+    position: absolute; left: 12px; top: 12px; z-index: 3; font-family: var(--mono); font-size: 11px;
+    background: var(--sel); color: #fff; padding: 4px 8px; border-radius: 4px;
+    opacity: 0; transform: translateY(-4px); transition: opacity .25s ease, transform .3s var(--ease);
+  }
+  .card:hover .comp { opacity: 1; transform: none; }
   .card.tilting { transition: transform .12s linear, border-color .3s ease, box-shadow .4s ease; }
   .card .glare {
     position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .3s ease;
@@ -446,25 +573,40 @@
 
   /* Toast */
   .toast {
-    position: fixed; left: 50%; bottom: 28px; z-index: 60;
+    position: fixed; left: 50%; bottom: 84px; z-index: 60;
     transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
     background: var(--text); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 14px;
     box-shadow: var(--shadow-lg); transition: transform .4s var(--ease), opacity .3s ease;
   }
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-  /* Back to top */
-  .to-top {
-    position: fixed; right: 24px; bottom: 24px; z-index: 30; width: 48px; height: 48px; border-radius: 50%;
-    border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); cursor: pointer;
-    display: grid; place-items: center; font-size: 18px;
-    opacity: 0; transform: translateY(16px) scale(.8); pointer-events: none;
-    transition: opacity .3s ease, transform .4s var(--ease), border-color .2s ease;
+  /* Design-tool toolbar (section navigation + keyboard shortcuts) */
+  .toolbar {
+    position: fixed; left: 50%; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 2px;
+    padding: 6px; border-radius: 14px; background: #1c1a26; border: 1px solid #2f2c3d;
+    box-shadow: 0 12px 32px -8px rgba(0,0,0,.45);
+    transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+    transition: opacity .3s ease, transform .45s var(--ease);
   }
-  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-  .to-top:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .to-top svg { position: absolute; inset: -1px; width: 48px; height: 48px; transform: rotate(-90deg); }
-  .to-top circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 144.5; stroke-dashoffset: calc(144.5 * (1 - var(--p, 0))); }
+  .toolbar.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .toolbar a {
+    position: relative; width: 40px; height: 40px; border-radius: 9px; display: grid; place-items: center;
+    color: #c9c4da; transition: background .2s ease, color .2s ease;
+  }
+  .toolbar a:hover { background: #2c2939; color: #fff; }
+  .toolbar a.active { background: var(--accent-2); color: #fff; }
+  .toolbar a.cv { color: #34d399; }
+  .toolbar a.cv:hover { background: #059669; color: #fff; }
+  .toolbar svg { width: 18px; height: 18px; }
+  .toolbar .sep { width: 1px; height: 22px; background: #2f2c3d; margin: 0 4px; }
+  .toolbar .tip {
+    position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 4px; white-space: nowrap;
+    background: #0d0c12; color: #f1eff8; font-size: 12px; font-weight: 500; padding: 5px 8px; border-radius: 6px;
+    opacity: 0; pointer-events: none; transition: opacity .15s ease, translate .2s var(--ease);
+  }
+  .toolbar .tip kbd { font-family: var(--mono); font-size: 11px; color: #a9a4bd; margin-left: 6px; }
+  .toolbar a:hover .tip, .toolbar a:focus-visible .tip { opacity: 1; translate: -50% 0; }
+  @media (max-width: 480px) { .toolbar a { width: 36px; height: 36px; } .toolbar { bottom: 14px; } .toolbar .tip kbd { display: none; } }
 
   footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -474,7 +616,20 @@
     .reveal, .fade-up { opacity: 1; transform: none; }
     .hero h1 .w > span { transform: none; }
     .marquee-track { animation: none; }
+    /* Exception: the hero background keeps its slow ambient motion even with reduce motion on */
+    .hero-bg > * { animation-duration: var(--dur) !important; animation-iteration-count: infinite !important; }
+    .sticker { animation-duration: .7s, var(--dur) !important; animation-iteration-count: 1, infinite !important; transition-duration: .35s !important; }
+    .sw, .sw::after, .swatches button, .react button { transition-duration: .3s !important; }
+    .local-time .live { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
   }
+  /* Durations for the hero background (also used by the exception above) */
+  .hero-bg .aurora { --dur: 24s; }
+  .hero-bg .grid-bg { --dur: 6s; }
+  .hero-bg .blob.b1 { --dur: 12s; }
+  .hero-bg .blob.b2 { --dur: 14s; }
+  .hero-bg .blob.b3 { --dur: 16s; }
+  .hero-bg .blob.b4 { --dur: 18s; }
+  .hero-bg .particle { --dur: var(--t, 12s); }
 </style>
 </head>
 <body>
@@ -483,7 +638,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Gil Christian Parayno, back to top">Gil<span class="full">&nbsp;Christian</span><span class="mark">.</span></a>
+    <a href="#top" class="logo" aria-label="Gil Christian Parayno, back to top"><span class="mark">❖</span>&nbsp;Gil<span class="full">&nbsp;Christian</span></a>
     <div class="nav-right">
       <nav aria-label="Main">
         <ul>
@@ -522,9 +677,41 @@
       <span class="particle" style="--x:90%;--s:4px;--t:15s;--dl:-10s"></span>
       <span class="particle" style="--x:45%;--s:3px;--t:11s;--dl:-4s"></span>
     </div>
+    <div class="cursor you" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="name">You</span>
+    </div>
+    <div class="stickers">
+      <div class="sticker palette">
+        <span class="st-head">❖ Color styles</span>
+        <div class="swatches" role="group" aria-label="Change the site's accent color">
+          <button type="button" data-c="purple" style="--c:var(--c-purple)" aria-pressed="true" aria-label="Purple accent"></button>
+          <button type="button" data-c="blue" style="--c:var(--c-blue)" aria-pressed="false" aria-label="Blue accent"></button>
+          <button type="button" data-c="cyan" style="--c:var(--c-cyan)" aria-pressed="false" aria-label="Cyan accent"></button>
+          <button type="button" data-c="green" style="--c:var(--c-green)" aria-pressed="false" aria-label="Green accent"></button>
+        </div>
+      </div>
+      <div class="sticker note" aria-hidden="true">
+        <p>Go on, drag me around ✦</p>
+        <small>sticky note · 168 × auto</small>
+      </div>
+      <div class="sticker switch">
+        <span class="lbl">Dark mode</span>
+        <button type="button" class="sw" role="switch" aria-checked="false" aria-label="Dark mode"></button>
+      </div>
+    </div>
+    <div class="comment" aria-hidden="true">
+      <span class="pin">GC</span>
+      <div class="bubble"><b>Gil Christian <small>· just now</small></b>Hi! Click anywhere on the canvas to drop a shape, or press <kbd>F</kbd> to see my work.</div>
+    </div>
     <div class="wrap">
       <span class="badge fade-up"><span class="dot"></span>Available for freelance &amp; full-time</span>
-      <h1 id="headline">I design web and mobile products that feel <em>clear,</em> <em>consistent</em> and easy to use.</h1>
+      <div class="sel">
+        <h1 id="headline">I design web and mobile products that feel <em>clear,</em> <em>consistent</em> and easy to use.</h1>
+        <span class="sel-box" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tag-label layer" aria-hidden="true">H1 · Headline</span>
+        <span class="tag-label dims" aria-hidden="true">920 × 246</span>
+      </div>
       <p class="rotator fade-up" style="--d:.7s" aria-live="polite">Lately I've been designing <strong id="rotate">dashboards</strong><span class="caret" aria-hidden="true"></span></p>
       <p class="lede fade-up" style="--d:.8s">I'm Gil, a UI/UX designer from the Philippines with six years across SaaS, EdTech and brand design. I turn requirements into user flows, wireframes, polished interfaces and clickable prototypes, then check the build against the design so the details survive handoff.</p>
       <div class="ctas fade-up" style="--d:.9s">
@@ -533,6 +720,7 @@
         <a class="btn btn-cv magnetic" href="Gil_Christian_Parayno_CV.pdf" download="Gil_Christian_Parayno_CV.pdf">Download CV <span class="file">PDF</span><span class="cv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span></a>
       </div>
       <div class="stats fade-up" style="--d:1s">
+        <span class="redline" aria-hidden="true"><span>64</span></span>
         <div class="stat"><strong><span data-count="6">0</span>+ years</strong><span>designing since 2020</span></div>
         <div class="stat"><strong data-count="5">0</strong><span>teams, from SaaS to EdTech</span></div>
         <div class="stat"><strong data-count="11">0</strong><span>case studies on Behance</span></div>
@@ -546,7 +734,7 @@
     <div class="wrap">
       <div class="head-row">
         <div class="reveal">
-          <p class="eyebrow">Selected work</p>
+          <p class="eyebrow">Frame 02 / <b>Selected work</b></p>
           <h2>Things I've designed</h2>
           <p class="intro">Mobile apps, admin dashboards, websites and brand campaigns. Open any project to see the full case study on Behance.</p>
         </div>
@@ -567,7 +755,7 @@
   <section class="block" id="experience">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Experience</p>
+        <p class="eyebrow">Frame 03 / <b>Experience</b></p>
         <h2>Where I've done it</h2>
         <p class="intro" style="margin-bottom:40px">I started in graphic design, moved into UI/UX for learning platforms, and most recently designed SaaS product interfaces from first layout to final QA.</p>
       </div>
@@ -659,7 +847,7 @@
   <section class="block" id="skills">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Skills</p>
+        <p class="eyebrow">Frame 04 / <b>Skills</b></p>
         <h2>What I bring to a team</h2>
         <p class="intro" style="margin-bottom:40px">Solid UX foundations, a systems mindset in Figma, and the visual design eye to make it all look right.</p>
       </div>
@@ -713,6 +901,15 @@
           <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/gil-christian-parayno-732a17205/" target="_blank" rel="noopener">LinkedIn <span class="ico out">↗</span></a>
           <a class="btn btn-ghost magnetic" href="https://www.behance.net/gilchrparayno" target="_blank" rel="noopener">Behance <span class="ico out">↗</span></a>
         </div>
+        <div class="react" role="group" aria-label="Leave a reaction">
+          <span class="react-label">Leave a reaction</span>
+          <button type="button" aria-label="Wave">👋</button>
+          <button type="button" aria-label="Love">💜</button>
+          <button type="button" aria-label="Fire">🔥</button>
+          <button type="button" aria-label="Sparkles">✨</button>
+          <button type="button" aria-label="Rocket">🚀</button>
+        </div>
+        <p class="local-time"><span class="live" aria-hidden="true"></span><span>It's <b id="ph-time">--:--</b> for me in Pangasinan, Philippines</span></p>
       </div>
     </div>
   </section>
@@ -725,9 +922,27 @@
   </div>
 </footer>
 
-<button class="to-top" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/></svg>↑
-</button>
+<nav class="toolbar" aria-label="Quick navigation">
+  <a href="#top" data-key="v" data-sec="top" aria-label="Move: back to top">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l6 17 2.4-7.1L20.5 10.5z"/></svg>
+    <span class="tip">Top <kbd>V</kbd></span></a>
+  <a href="#work" data-key="f" data-sec="work" aria-label="Frame: work">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>
+    <span class="tip">Work <kbd>F</kbd></span></a>
+  <a href="#experience" data-key="p" data-sec="experience" aria-label="Pen: experience">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 10-7 8-7-8z"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+    <span class="tip">Experience <kbd>P</kbd></span></a>
+  <a href="#skills" data-key="t" data-sec="skills" aria-label="Text: skills">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14M12 5v15"/></svg>
+    <span class="tip">Skills <kbd>T</kbd></span></a>
+  <a href="#contact" data-key="c" data-sec="contact" aria-label="Comment: contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    <span class="tip">Contact <kbd>C</kbd></span></a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="Gil_Christian_Parayno_CV.pdf" download="Gil_Christian_Parayno_CV.pdf" class="cv" data-key="d" aria-label="Download CV">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+    <span class="tip">Download CV <kbd>D</kbd></span></a>
+</nav>
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -759,6 +974,7 @@
       <div class="thumb">
         <img src="${CDN}${p.img}" alt="${p.title} cover" loading="lazy" referrerpolicy="no-referrer">
         <span class="view" aria-hidden="true">View case study</span>
+        <span class="comp" aria-hidden="true">❖ ${p.tag}</span>
       </div>
       <div class="meta">
         <div><h3>${p.title}</h3><span class="tag">${p.tag}</span></div>
@@ -945,13 +1161,166 @@
     links.forEach(a => { const on = a.getAttribute("href") === "#" + id; a.classList.toggle("active", on); if (on) hit = a; });
     if (hit) { navPill.style.opacity = 1; navPill.style.width = hit.offsetWidth + "px"; navPill.style.transform = `translateX(${hit.offsetLeft}px)`; }
     else navPill.style.opacity = 0;
+    $$(".toolbar a[data-sec]").forEach(a => a.classList.toggle("active", a.dataset.sec === (id || "top")));
   };
+
+  // Toolbar keyboard shortcuts (V F P T C D), like a design tool
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    const a = $(`.toolbar a[data-key="${e.key.toLowerCase()}"]`);
+    if (a) { e.preventDefault(); a.click(); }
+  });
+
+  /* ---------- Canvas cursors ---------- */
+  // "You" cursor label follows the visitor's pointer in the hero
+  const you = $(".cursor.you");
+  if (you && fine) hero.addEventListener("pointermove", e => {
+    const hr = hero.getBoundingClientRect();
+    you.style.transform = `translate(${e.clientX - hr.left}px, ${e.clientY - hr.top}px)`;
+    you.classList.add("on");
+  });
+
+
+  /* ---------- Alive bits ---------- */
+  const palette = ["--c-purple", "--c-blue", "--c-cyan", "--c-green"];
+  const cssVar = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fx = (html, x, y) => { const el = document.createElement("span"); el.className = "fx"; el.innerHTML = html; el.style.left = x + "px"; el.style.top = y + "px"; document.body.append(el); return el; };
+
+  // Click the hero canvas to drop a shape
+  const shapeNames = { circle: "Ellipse", square: "Rectangle", tri: "Polygon", star: "Star" };
+  let dropN = 0;
+  hero.addEventListener("click", e => {
+    if (e.target.closest("a, button, .sticker, .comment") || String(getSelection())) return;
+    const hr = hero.getBoundingClientRect();
+    const kinds = Object.keys(shapeNames), k = kinds[Math.floor(Math.random() * kinds.length)];
+    const sz = 28 + Math.round(Math.random() * 30);
+    const d = document.createElement("span");
+    d.className = "drop " + k;
+    d.style.cssText = `left:${e.clientX - hr.left}px;top:${e.clientY - hr.top}px;--sz:${sz}px;--c:var(${palette[dropN % 4]})`;
+    d.innerHTML = `<i></i><b>${shapeNames[k]} ${++dropN} · ${sz}×${sz}</b>`;
+    hero.append(d);
+    const spin = (Math.random() - .5) * 90;
+    d.querySelector("i").animate([{ transform: "scale(0) rotate(0deg)" }, { transform: `scale(1.15) rotate(${spin}deg)`, offset: .6 }, { transform: `scale(1) rotate(${spin}deg)` }], { duration: 500, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+    d.animate([{ opacity: 1 }, { opacity: 1, offset: .75 }, { opacity: 0, transform: "translateY(12px) scale(.85)" }], { duration: 3200, fill: "forwards" }).onfinish = () => d.remove();
+    setTimeout(() => d.classList.add("plain"), 1400);
+    const drops = $$(".drop", hero); if (drops.length > 14) drops[0].remove();
+  });
+
+  // Draggable stickers
+  let zTop = 8;
+  $$(".sticker").forEach(st => {
+    let sx, sy, ox, oy, lastX, down = false, moved = false;
+    st.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      down = true; moved = false; sx = lastX = e.clientX; sy = e.clientY;
+      st.style.left = st.offsetLeft + "px"; st.style.top = st.offsetTop + "px"; st.style.right = "auto";
+      ox = st.offsetLeft; oy = st.offsetTop;
+    });
+    const onMove = e => {
+      if (!down) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+      if (!moved) { moved = true; try { st.setPointerCapture(e.pointerId); } catch (_) {} st.classList.add("dragging"); st.style.zIndex = ++zTop; }
+      const maxX = hero.clientWidth - st.offsetWidth - 8, maxY = hero.clientHeight - st.offsetHeight - 8;
+      st.style.left = Math.min(Math.max(ox + dx, 8), maxX) + "px";
+      st.style.top = Math.min(Math.max(oy + dy, 8), maxY) + "px";
+      st.style.setProperty("--tilt", `${Math.max(-14, Math.min(14, (e.clientX - lastX) * .8))}deg`);
+      lastX = e.clientX;
+    };
+    const end = () => { down = false; removeEventListener("pointermove", onMove); st.classList.remove("dragging"); st.style.setProperty("--tilt", "0deg"); };
+    st.addEventListener("pointerdown", () => { addEventListener("pointermove", onMove); addEventListener("pointerup", end, { once: true }); });
+    st.addEventListener("pointercancel", end);
+    st.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
+
+  // Palette sticker recolors the whole site
+  const swatches = $$(".swatches button");
+  swatches.forEach(b => b.addEventListener("click", () => {
+    const root = document.documentElement, c = b.dataset.c;
+    swatches.forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (c === "purple") { root.style.removeProperty("--accent"); root.style.removeProperty("--accent-soft"); }
+    else { root.style.setProperty("--accent", `var(--c-${c})`); root.style.setProperty("--accent-soft", `color-mix(in srgb, var(--c-${c}) 16%, var(--bg))`); }
+    showToast(`Accent color: ${c[0].toUpperCase() + c.slice(1)}`);
+  }));
+
+  // Dark-mode switch sticker mirrors the nav toggle
+  const sw = $(".sticker .sw");
+  const isDarkNow = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  const syncSw = () => sw && sw.setAttribute("aria-checked", isDarkNow());
+  syncSw();
+  $(".theme-btn").addEventListener("click", syncSw);
+  if (sw) sw.addEventListener("click", () => $(".theme-btn").click());
+
+  // Section headings decode from canvas glyphs when they scroll in
+  const glyphs = "▢◯△✦❖#+/<>*";
+  const scramble = h => {
+    if (h.dataset.busy) return; h.dataset.busy = 1;
+    const text = h.dataset.text || (h.dataset.text = h.textContent);
+    h.setAttribute("aria-label", text);
+    const at = [...text].map((ch, i) => ch === " " ? 0 : 8 + i * 1.2 + Math.random() * 14);
+    const last = Math.max(...at);
+    let f = 0;
+    const step = () => {
+      f++;
+      h.innerHTML = [...text].map((ch, i) => f >= at[i] ? ch : `<span class="sc" aria-hidden="true">${glyphs[Math.floor(Math.random() * glyphs.length)]}</span>`).join("");
+      if (f < last) requestAnimationFrame(step); else { h.textContent = text; delete h.dataset.busy; }
+    };
+    requestAnimationFrame(step);
+  };
+  const h2s = $$("section.block h2").filter(h => !h.closest(".contact"));
+  const h2IO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); h2IO.unobserve(e.target); } }), { threshold: .8 });
+  h2s.forEach(h => { h2IO.observe(h); if (fine) h.addEventListener("pointerenter", () => scramble(h)); });
+
+  // Emoji reactions float up
+  $$(".react button").forEach(b => b.addEventListener("click", () => {
+    const r = b.getBoundingClientRect();
+    b.animate([{ transform: "scale(.8)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }], { duration: 350 });
+    for (let i = 0; i < 7; i++) {
+      const el = fx(b.textContent, r.left + r.width / 2 - 12, r.top);
+      el.style.fontSize = 18 + Math.random() * 14 + "px";
+      const dx = (Math.random() - .5) * 140, dy = -(160 + Math.random() * 160);
+      el.animate([
+        { transform: "translate(0,0) scale(.4)", opacity: 0 },
+        { transform: `translate(${dx * .4}px,${dy * .35}px) scale(1.1)`, opacity: 1, offset: .25 },
+        { transform: `translate(${dx}px,${dy}px) scale(.9) rotate(${dx / 4}deg)`, opacity: 0 }
+      ], { duration: 1300 + Math.random() * 700, delay: i * 50, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }).onfinish = () => el.remove();
+    }
+  }));
+
+  // Confetti from the Download CV buttons
+  $$(".btn-cv").forEach(b => b.addEventListener("click", () => {
+    const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = 0; i < 26; i++) {
+      const el = fx("", cx, cy);
+      const w = 6 + Math.random() * 5;
+      el.style.cssText += `width:${w}px;height:${w * .5}px;border-radius:2px;background:${cssVar(palette[i % 4])}`;
+      const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 120;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v - 60;
+      el.animate([
+        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+        { transform: `translate(${dx}px,${dy}px) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(${dx * 1.2}px,${dy + 140}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+      ], { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.15,.7,.4,1)", fill: "both" }).onfinish = () => el.remove();
+    }
+  }));
+
+  // Gil's local time
+  const phTime = $("#ph-time");
+  const tickTime = () => { try { phTime.textContent = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" }).format(new Date()); } catch (e) {} };
+  tickTime(); setInterval(tickTime, 15000);
+
+  // Live width × height readout on the headline selection box
+  const dims = $(".sel .dims"), selEl = $(".sel");
+  if (dims && "ResizeObserver" in window) new ResizeObserver(() => {
+    dims.textContent = `${Math.round(selEl.offsetWidth)} × ${Math.round(selEl.offsetHeight)}`;
+  }).observe(selEl);
   const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
   $$("main section[id]").forEach(s => secIO.observe(s));
   const heroIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) setActive(null); }, { rootMargin: "-45% 0px -50% 0px" });
   heroIO.observe(hero);
 
-  const bar = $(".progress"), nav = $("header.nav"), toTop = $(".to-top");
+  const bar = $(".progress"), nav = $("header.nav"), toolbar = $(".toolbar");
   const timeline = $(".timeline"), jobs = $$(".job");
   let ticking = false;
   const onScroll = () => {
@@ -959,8 +1328,7 @@
     bar.style.transform = `scaleX(${p})`;
     nav.classList.toggle("scrolled", scrollY > 8);
     document.body.classList.toggle("scrolled-down", scrollY > 60);
-    toTop.classList.toggle("show", scrollY > innerHeight * .8);
-    toTop.style.setProperty("--p", p);
+    toolbar.classList.toggle("show", scrollY > 120);
     // timeline fill follows scroll
     const r = timeline.getBoundingClientRect(), mark = innerHeight * .6;
     const tp = Math.min(Math.max((mark - r.top) / r.height, 0), 1);
@@ -972,7 +1340,6 @@
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
 
   $("#year").textContent = new Date().getFullYear();
 })();
