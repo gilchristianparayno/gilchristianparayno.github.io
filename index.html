@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gil Christian Parayno — UI/UX Designer</title>
+<meta name="description" content="Gil Christian Parayno is a UI/UX designer from the Philippines creating clear, consistent, user-centered web and mobile products.">
+<meta property="og:title" content="Gil Christian Parayno — UI/UX Designer">
+<meta property="og:description" content="User-centered web and mobile product design: user flows, wireframes, high-fidelity UI, prototypes and design systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaff;
+    --surface: #ffffff;
+    --text: #17151f;
+    --muted: #5d5970;
+    --line: #e7e3f2;
+    --accent: #6a4bc4;
+    --accent-soft: #efeafc;
+    --shadow: 0 1px 2px rgba(23,21,31,.04), 0 8px 24px rgba(23,21,31,.06);
+    --radius: 16px;
+    --max: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111018;
+      --surface: #1a1824;
+      --text: #f1eff8;
+      --muted: #a9a4bd;
+      --line: #2c2939;
+      --accent: #a68cf5;
+      --accent-soft: #241f38;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  .nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; color: var(--muted); }
+  .nav ul a:hover { color: var(--text); }
+  @media (max-width: 640px) { .nav ul { gap: 16px; font-size: 14px; } .nav ul li.hide-sm { display: none; } }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn-primary { color: #111018; } }
+  .btn-ghost { border: 1px solid var(--line); background: var(--surface); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 96px 0 80px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 76px); line-height: 1.05; letter-spacing: -.035em;
+    font-weight: 800; margin: 24px 0 20px; max-width: 900px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 680px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .stat strong { display: block; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  section.block { padding: 88px 0; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .block h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.03em; line-height: 1.15; margin: 10px 0 16px; }
+  .block .intro { color: var(--muted); max-width: 620px; font-size: 17px; }
+  .head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button {
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--muted);
+  }
+  .filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  /* Work grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  @media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); transition: transform .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card .thumb { aspect-ratio: 808 / 632; background: var(--accent-soft); overflow: hidden; }
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .card .meta { padding: 18px 20px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .card h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .card .tag { font-size: 13px; color: var(--muted); }
+  .card .arrow { color: var(--accent); font-size: 20px; flex-shrink: 0; }
+  .card[hidden] { display: none; }
+
+  /* Experience */
+  .timeline { display: grid; gap: 16px; }
+  .job {
+    display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 32px;
+  }
+  @media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 12px; padding: 24px; } }
+  .job .when { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .job .company { font-weight: 800; font-size: 18px; letter-spacing: -.01em; color: var(--text); margin-bottom: 2px; }
+  .job h3 { font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+  .job ul { padding-left: 18px; color: var(--muted); display: grid; gap: 6px; font-size: 15px; }
+  .job ul li::marker { color: var(--accent); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .skill {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+  }
+  .skill h3 { font-size: 16px; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--text); }
+
+  .edu {
+    margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+  }
+  .edu strong { display: block; }
+  .edu span { color: var(--muted); font-size: 15px; }
+
+  /* Contact */
+  .contact {
+    background: var(--text); color: var(--bg); border-radius: 28px;
+    padding: clamp(40px, 7vw, 80px); text-align: center;
+  }
+  .contact h2 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 16px; }
+  .contact p { opacity: .75; max-width: 520px; margin: 0 auto 32px; font-size: 17px; }
+  .contact .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .contact .btn-ghost { background: transparent; border-color: color-mix(in srgb, var(--bg) 30%, transparent); color: var(--bg); }
+  .contact .btn-primary { background: var(--bg); color: var(--text); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Gil Christian<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">Available for freelance &amp; full-time</span>
+      <h1>UI/UX designer making digital products <em>clear, consistent</em> and easy to use.</h1>
+      <p class="lede">I'm Gil Christian Parayno, a UI/UX designer from the Philippines. I take products from requirements to user flows, wireframes, high-fidelity interfaces and interactive prototypes across web and mobile, backed by a foundation in graphic design and branding.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#work">View my work ↓</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>6+ years</strong><span>in design since 2020</span></div>
+        <div class="stat"><strong>5</strong><span>companies, from SaaS to EdTech</span></div>
+        <div class="stat"><strong>Web + Mobile</strong><span>responsive product UI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>Projects</h2>
+          <p class="intro">Mobile apps, admin web apps, websites and brand work. Each project opens its full case on Behance.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" data-filter="graphic" aria-pressed="false">Graphic design</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="block" id="experience">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2>Where I've worked</h2>
+      <p class="intro" style="margin-bottom:40px">From brand graphics to SaaS product interfaces, with UI quality assurance and developer handoff along the way.</p>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="when">Jun 2026 – Nov 2026</div>
+          <div>
+            <p class="company">STERRY</p>
+            <h3>Junior UI/UX Designer</h3>
+            <ul>
+              <li>Designed and refined interfaces for Pitchee, a SaaS platform for influencer discovery, campaign management and outreach.</li>
+              <li>Worked across Campaign Dashboard, Campaign Detail Pages, Multi-Inbox, Analytics, My Influencers, AI Agents and Influencer Profiles.</li>
+              <li>Built and iterated layouts, components and interaction patterns in Figma within shared design-system standards.</li>
+              <li>Ran UI quality assurance, documenting visual inconsistencies and deviations from approved designs for developers.</li>
+              <li>Designed product and marketing assets: free-trial banners, notifications, landing pages, emails and social posts.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">Oct 2024 – Jun 2026</div>
+          <div>
+            <p class="company">NFT SeedLab</p>
+            <h3>UI/UX Designer</h3>
+            <ul>
+              <li>Designed mobile and web interfaces with attention to usability, accessibility and current interface conventions.</li>
+              <li>Created wireframes, mockups and prototypes to communicate user flows and support product development.</li>
+              <li>Built responsive websites in Wix Studio, keeping visuals consistent across screen sizes.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">Nov 2022 – Mar 2024</div>
+          <div>
+            <p class="company">Crewbloom LLC</p>
+            <h3>UI/UX Designer</h3>
+            <ul>
+              <li>Developed wireframes and prototypes to communicate product concepts and user flows.</li>
+              <li>Designed consistent interfaces and interactive components for web and mobile.</li>
+              <li>Supported design reviews and development handoff with stakeholders.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">Nov 2021 – Feb 2024</div>
+          <div>
+            <p class="company">TechFactors Inc.</p>
+            <h3>UI/UX &amp; Graphics Designer</h3>
+            <ul>
+              <li>Improved digital learning products used by schools, teachers and young learners.</li>
+              <li>Redesigned learning-management experiences for web and mobile with simple navigation and accessible layouts.</li>
+              <li>Designed teacher dashboards for students, courses, classes, announcements and pages.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">Aug 2020 – Nov 2021</div>
+          <div>
+            <p class="company">BeautiCare PH</p>
+            <h3>Graphics Designer</h3>
+            <ul>
+              <li>Created graphic design materials for brand communication and marketing.</li>
+              <li>Applied layout, typography, color and image editing to produce consistent branded assets.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <p class="eyebrow">Skills</p>
+      <h2>What I bring</h2>
+      <p class="intro" style="margin-bottom:40px">The core of my process, and the tools I use every day.</p>
+
+      <div class="skills">
+        <div class="skill">
+          <h3>UX &amp; interface design</h3>
+          <div class="chips"><span>User flows</span><span>Wireframing</span><span>High-fidelity UI</span><span>Interaction design</span><span>Responsive design</span><span>Usability</span></div>
+        </div>
+        <div class="skill">
+          <h3>Prototyping &amp; systems</h3>
+          <div class="chips"><span>Interactive prototypes</span><span>Figma components</span><span>Variants</span><span>Auto Layout</span><span>Design systems</span><span>Developer handoff</span></div>
+        </div>
+        <div class="skill">
+          <h3>Quality &amp; collaboration</h3>
+          <div class="chips"><span>UI quality assurance</span><span>Design reviews</span><span>Feedback iteration</span><span>Cross-functional teams</span></div>
+        </div>
+        <div class="skill">
+          <h3>Visual design</h3>
+          <div class="chips"><span>Visual hierarchy</span><span>Typography</span><span>Layout</span><span>Branding</span><span>Graphic design</span><span>Marketing assets</span></div>
+        </div>
+        <div class="skill">
+          <h3>Tools</h3>
+          <div class="chips"><span>Figma</span><span>Adobe XD</span><span>Photoshop</span><span>Illustrator</span><span>Wix Studio</span><span>CapCut</span></div>
+        </div>
+      </div>
+
+      <div class="edu">
+        <div>
+          <strong>BS in Information Technology</strong>
+          <span>University of Pangasinan · Pangasinan, Philippines</span>
+        </div>
+        <span>2014 – 2019</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Let's design something useful together.</h2>
+        <p>I'm open to freelance projects and full-time roles. Based in San Carlos City, Pangasinan, Philippines, and available to work remotely.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="mailto:gilchristian57parayno@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gil-christian-parayno-732a17205/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://www.behance.net/gilchrparayno" target="_blank" rel="noopener">Behance ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gil Christian Parayno</span>
+    <span>Designed &amp; built with care</span>
+  </div>
+</footer>
+
+<script>
+  const CDN = "https://mir-s3-cdn-cf.behance.net/projects/";
+  const projects = [
+    { title: "Travel Pro Mobile App", tag: "Mobile app", cat: "mobile", url: "233053823/Travel-Pro-Mobile-App", img: "max_808_webp/cc8910233053823.Y3JvcCwxNDAwLDEwOTUsMCwzOA.jpg" },
+    { title: "Go Coffee Mobile App", tag: "Mobile app", cat: "mobile", url: "233053625/Go-Coffee-Mobile-App", img: "max_808_webp/58cbea233053625.Y3JvcCwxNDAwLDEwOTUsMCw0NQ.jpg" },
+    { title: "Property AI", tag: "Mobile app · Real estate", cat: "mobile", url: "229521205/Property-AI", img: "max_808_webp/b6aba1229521205.Y3JvcCwxMjQ2LDk3NCw2Nyww.jpg" },
+    { title: "DCPAR Mobile Design", tag: "Mobile app", cat: "mobile", url: "189473195/DCPAR-Mobile-Design", img: "max_808_webp/d209cb189473195.Y3JvcCw4NTQsNjY4LDgyLDA.png" },
+    { title: "LMS (Mobile)", tag: "Mobile app · EdTech", cat: "mobile", url: "193573271/LMS-(Mobile)", img: "max_808_webp/c0ac62193573271.Y3JvcCw4NTQsNjY4LDgyLDA.png" },
+    { title: "Travel Pro Admin Web App", tag: "Admin web app", cat: "web", url: "233053989/Travel-Pro-Admin-Web-App", img: "max_808_webp/35e62c233053989.Y3JvcCwxNDAwLDEwOTUsMCw1OA.jpg" },
+    { title: "Go Coffee Admin Web App", tag: "Admin web app", cat: "web", url: "233053903/Go-Coffee-Admin-Web-App", img: "max_808_webp/1c4e90233053903.Y3JvcCwxNDAwLDEwOTUsMCw2NQ.jpg" },
+    { title: "Crewhub Website Design", tag: "Website", cat: "web", url: "189061291/Crewhub-Website-Design", img: "max_808_webp/8c46a0189061291.Y3JvcCw4NTQsNjY4LDgyLDA.png" },
+    { title: "CrewBloom Website Homepage", tag: "Website", cat: "web", url: "189059887/CrewBloom-Website-Design-Homepage", img: "404/fb6c3f189059887.Y3JvcCw4NTQsNjY4LDgyLDA.png" },
+    { title: "BeautiCare Social Media Posts", tag: "Social media", cat: "graphic", url: "193974781/BeautiCare-Social-Media-Post", img: "404/eda24c193974781.Y3JvcCw4NTQsNjY4LDM0NCww.png" },
+    { title: "BeautiCare PH Advertisements", tag: "Advertising", cat: "graphic", url: "193975025/BeautiCare-PH-Advertisement-Posts", img: "404/7c2a32193975025.Y3JvcCw4NTQsNjY4LDM0Niww.png" }
+  ];
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = projects.map(p => `
+    <a class="card" data-cat="${p.cat}" href="https://www.behance.net/gallery/${p.url}" target="_blank" rel="noopener">
+      <div class="thumb"><img src="${CDN}${p.img}" alt="${p.title} cover" loading="lazy" referrerpolicy="no-referrer"></div>
+      <div class="meta">
+        <div><h3>${p.title}</h3><span class="tag">${p.tag}</span></div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>`).join("");
+
+  document.querySelectorAll(".filters button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+      grid.querySelectorAll(".card").forEach(c => c.hidden = f !== "all" && c.dataset.cat !== f);
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
