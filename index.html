@@ -386,8 +386,16 @@
   @media (max-height: 760px), (max-width: 640px) { .scroll-hint { display: none; } }
 
   /* Scroll reveal */
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
-  .reveal.in { opacity: 1; transform: none; }
+  /* Mask-wipe reveal: each block rises into view while a frame-style mask opens over it.
+     Uses translate + clip-path so it never fights the cards' own transform (tilt/hover). */
+  .reveal { opacity: 0; translate: 0 48px; clip-path: inset(0 0 100% 0); }
+  /* :not(.done) raises specificity so cards/jobs/skills, which set their own transition, still animate in */
+  .reveal:not(.done) {
+    transition: opacity .5s ease, translate 1s var(--ease), clip-path 1s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.in { opacity: 1; translate: none; clip-path: inset(-48px -48px -48px -48px); }
+  .reveal.done { clip-path: none; }
 
   /* Sections */
   section.block { padding: 88px 0; }
@@ -422,28 +430,22 @@
     position: relative; display: block;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; box-shadow: var(--shadow);
-    transform-style: preserve-3d;
-    transition: transform .5s var(--ease), border-color .3s ease, box-shadow .4s ease, opacity .4s ease;
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0));
+    transition: transform .45s var(--ease), border-color .3s ease, box-shadow .45s ease, opacity .4s ease;
   }
-  .card:hover { --ty: -6px; border-color: var(--sel); box-shadow: var(--shadow-lg); outline: 1.5px solid var(--sel); outline-offset: 4px; }
-  /* "Inspect" label on hover, like hovering a component */
-  .card .comp {
-    position: absolute; left: 12px; top: 12px; z-index: 3; font-family: var(--mono); font-size: 11px;
-    background: var(--sel); color: #fff; padding: 4px 8px; border-radius: 4px;
-    opacity: 0; transform: translateY(-4px); transition: opacity .25s ease, transform .3s var(--ease);
-  }
-  .card:hover .comp { opacity: 1; transform: none; }
-  .card.tilting { transition: transform .12s linear, border-color .3s ease, box-shadow .4s ease; }
-  .card .glare {
-    position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .3s ease;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.25), transparent 50%);
-  }
-  .card:hover .glare { opacity: 1; }
+  /* Hover: card lifts, cover zooms gently, and a caption bar slides up over the cover */
+  .card:hover, .card:focus-visible { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow-lg); }
   .card .thumb { aspect-ratio: 808 / 632; background: var(--accent-soft); overflow: hidden; position: relative; }
-  .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease), opacity .5s ease; opacity: 0; }
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), opacity .5s ease; opacity: 0; }
   .card .thumb img.loaded { opacity: 1; }
-  .card:hover .thumb img { transform: scale(1.06); }
+  .card:hover .thumb img, .card:focus-visible .thumb img { transform: scale(1.05); }
+  .card .cover-cta {
+    position: absolute; inset: auto 0 0 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+    padding: 40px 20px 16px; color: #fff; font-weight: 600; font-size: 14px;
+    background: linear-gradient(to top, rgba(17,16,24,.78), rgba(17,16,24,0));
+    opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .45s var(--ease);
+  }
+  .card .cover-cta i { font-style: normal; font-family: var(--mono); font-size: 12px; font-weight: 500; opacity: .8; }
+  .card:hover .cover-cta, .card:focus-visible .cover-cta { opacity: 1; transform: none; }
   .card .thumb::before {
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--surface) 60%, transparent) 50%, transparent 80%);
@@ -451,14 +453,6 @@
   }
   .card .thumb.done::before { display: none; }
   @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
-  .card .view {
-    position: absolute; left: 50%; top: 50%; z-index: 3;
-    transform: translate(-50%,-50%) scale(.6); opacity: 0;
-    background: var(--text); color: var(--bg); font-weight: 600; font-size: 14px;
-    padding: 10px 18px; border-radius: 999px; white-space: nowrap;
-    transition: transform .4s var(--ease), opacity .3s ease;
-  }
-  .card:hover .view { transform: translate(-50%,-50%) scale(1); opacity: 1; }
   .card .meta { padding: 18px 20px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .card h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
   .card .tag { font-size: 13px; color: var(--muted); }
@@ -467,7 +461,7 @@
     display: grid; place-items: center; background: var(--accent-soft);
     transition: transform .4s var(--ease), background .3s ease, color .3s ease;
   }
-  .card:hover .arrow { transform: rotate(45deg); background: var(--accent); color: var(--on-accent); }
+  .card:hover .arrow, .card:focus-visible .arrow { transform: rotate(45deg); background: var(--accent); color: var(--on-accent); }
   .card.hide { opacity: 0; transform: scale(.92); pointer-events: none; }
   .card[hidden] { display: none; }
 
@@ -548,6 +542,38 @@
   .marquee-track span::after { content: "✦"; color: var(--accent); margin-left: 48px; font-size: .6em; vertical-align: middle; }
   @keyframes marquee { to { transform: translateX(-50%); } }
 
+  /* Software I use */
+  .tools-head { margin: 56px 0 18px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+  .tools-head h3 { font-family: var(--display); font-size: 22px; letter-spacing: -.02em; }
+  .tools-head p { color: var(--muted); font-size: 15px; }
+  .tools { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 40px; }
+  @media (max-width: 860px) { .tools { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .tools { grid-template-columns: 1fr; } }
+  .tool {
+    position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    transition: border-color .3s ease, box-shadow .4s ease, transform .4s var(--ease);
+  }
+  .tool::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+    background: radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--t) 16%, transparent), transparent 70%);
+  }
+  .tool:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--t) 55%, var(--line)); box-shadow: var(--shadow); }
+  .tool:hover::after { opacity: 1; }
+  .tool-ico {
+    width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center;
+    background: var(--bg-ico, var(--bg, var(--accent-soft))); transition: transform .45s var(--ease);
+  }
+  .tool:first-child .tool-ico { --bg-ico: color-mix(in srgb, var(--text) 6%, var(--surface)); }
+  .tool-ico svg { width: 24px; height: 24px; }
+  .tool:first-child .tool-ico svg { width: 18px; height: 27px; }
+  .tool-ico.mono { color: var(--fg); font: 700 18px/1 var(--display); letter-spacing: -.02em; border: 1.5px solid color-mix(in srgb, var(--fg) 55%, transparent); }
+  .tool-ico.mono[style*="#fff"] { font-size: 14px; }
+  .tool:hover .tool-ico { transform: rotate(-8deg) scale(1.08); }
+  .tool-txt { display: grid; position: relative; z-index: 1; }
+  .tool-txt strong { font-size: 16px; font-weight: 700; }
+  .tool-txt small { color: var(--muted); font-size: 13px; }
+
   .edu {
     margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
@@ -617,7 +643,14 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-    .reveal, .fade-up { opacity: 1; transform: none; }
+    .fade-up { opacity: 1; transform: none; }
+    /* Exception: keep the scroll reveal (a short, one-time movement) with reduce motion on */
+    .reveal:not(.done) { transition-duration: .5s, 1s, 1s !important; }
+    /* Keep the project-card hover smooth too */
+    .card.done { transition-duration: .45s, .3s, .45s, .4s !important; }
+    .card .thumb img { transition-duration: .8s, .5s !important; }
+    .card .cover-cta { transition-duration: .35s, .45s !important; }
+    .card .arrow { transition-duration: .4s, .3s, .3s !important; }
     .hero h1 .w > span { transform: none; }
     .marquee-track { animation: none; }
     /* Exception: the hero background keeps its slow ambient motion even with reduce motion on */
@@ -875,6 +908,37 @@
         </div>
       </div>
 
+      <div class="tools-head reveal">
+        <h3>Software I use</h3>
+        <p>The tools I design, edit and build with.</p>
+      </div>
+      <ul class="tools" aria-label="Software I use">
+        <li class="tool reveal" style="--t:#a259ff">
+          <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg></span>
+          <span class="tool-txt"><strong>Figma</strong><small>Interface design &amp; prototyping</small></span>
+        </li>
+        <li class="tool reveal" style="--t:#ff61f6;--d:.06s">
+          <span class="tool-ico mono" style="--bg:#470137;--fg:#ff61f6" aria-hidden="true">Xd</span>
+          <span class="tool-txt"><strong>Adobe XD</strong><small>Interface design &amp; prototyping</small></span>
+        </li>
+        <li class="tool reveal" style="--t:#31a8ff;--d:.12s">
+          <span class="tool-ico mono" style="--bg:#001e36;--fg:#31a8ff" aria-hidden="true">Ps</span>
+          <span class="tool-txt"><strong>Adobe Photoshop</strong><small>Image editing</small></span>
+        </li>
+        <li class="tool reveal" style="--t:#ff9a00">
+          <span class="tool-ico mono" style="--bg:#330000;--fg:#ff9a00" aria-hidden="true">Ai</span>
+          <span class="tool-txt"><strong>Adobe Illustrator</strong><small>Vector graphics</small></span>
+        </li>
+        <li class="tool reveal" style="--t:#25f4ee;--d:.06s">
+          <span class="tool-ico" style="--bg:#000" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M4 6.5 12 11l8-4.5M4 17.5 12 13l8 4.5M4 6.5v11M20 6.5v11"/></svg></span>
+          <span class="tool-txt"><strong>CapCut</strong><small>Video editing</small></span>
+        </li>
+        <li class="tool reveal" style="--t:#3d6bff;--d:.12s">
+          <span class="tool-ico mono" style="--bg:#0c0c0c;--fg:#fff" aria-hidden="true">Wix</span>
+          <span class="tool-txt"><strong>Wix Studio</strong><small>Responsive websites</small></span>
+        </li>
+      </ul>
+
       <div class="edu reveal">
         <div>
           <strong>BS in Information Technology</strong>
@@ -977,14 +1041,12 @@
     <a class="card reveal" style="--d:${(i % 3) * 0.08}s" data-cat="${p.cat}" href="https://www.behance.net/gallery/${p.url}" target="_blank" rel="noopener">
       <div class="thumb">
         <img src="${CDN}${p.img}" alt="${p.title} cover" loading="lazy" referrerpolicy="no-referrer">
-        <span class="view" aria-hidden="true">View case study</span>
-        <span class="comp" aria-hidden="true">❖ ${p.tag}</span>
+        <span class="cover-cta" aria-hidden="true">View case study <i>on Behance ↗</i></span>
       </div>
       <div class="meta">
         <div><h3>${p.title}</h3><span class="tag">${p.tag}</span></div>
         <span class="arrow" aria-hidden="true">↗</span>
       </div>
-      <span class="glare" aria-hidden="true"></span>
     </a>`).join("");
 
   // Fade images in once loaded (shimmer placeholder until then)
@@ -1024,26 +1086,6 @@
       }));
     }, reduce ? 0 : 250);
   }));
-
-  // 3D tilt + glare on cards
-  if (fine && !reduce) {
-    grid.addEventListener("pointermove", e => {
-      const card = e.target.closest(".card"); if (!card) return;
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.classList.add("tilting");
-      card.style.setProperty("--ry", `${(x - .5) * 10}deg`);
-      card.style.setProperty("--rx", `${(.5 - y) * 10}deg`);
-      card.style.setProperty("--gx", `${x * 100}%`);
-      card.style.setProperty("--gy", `${y * 100}%`);
-    });
-    grid.addEventListener("pointerout", e => {
-      const card = e.target.closest(".card");
-      if (!card || card.contains(e.relatedTarget)) return;
-      card.classList.remove("tilting");
-      card.style.removeProperty("--rx"); card.style.removeProperty("--ry");
-    });
-  }
 
   /* ---------- Hero ---------- */
   // Split headline into words for staggered reveal
@@ -1155,8 +1197,28 @@
   }));
 
   /* ---------- Scroll effects ---------- */
-  const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach(el => revealIO.observe(el));
+  // Reveal blocks as they scroll in. Checked with getBoundingClientRect, because a fully
+  // closed clip-path makes IntersectionObserver report nothing as visible.
+  let pending = $$(".reveal");
+  const showEl = el => {
+    el.classList.add("in");
+    // drop the mask once it has opened so shadows and hover outlines aren't clipped
+    const delay = parseFloat(getComputedStyle(el).getPropertyValue("--d")) || 0;
+    setTimeout(() => el.classList.add("done"), 1100 + delay * 1000);
+  };
+  const checkReveal = () => {
+    if (!pending.length) return;
+    const limit = innerHeight - 40;
+    pending = pending.filter(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < limit && r.bottom > 0 && el.offsetParent !== null) { showEl(el); return false; }
+      return true;
+    });
+  };
+  let revTick = false;
+  addEventListener("scroll", () => { if (!revTick) { revTick = true; requestAnimationFrame(() => { checkReveal(); revTick = false; }); } }, { passive: true });
+  addEventListener("resize", checkReveal);
+  checkReveal();
 
   // Active nav link with sliding pill
   const links = $$(".nav ul a"), navPill = $(".nav-pill");
