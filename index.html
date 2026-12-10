@@ -465,6 +465,31 @@
   .card.hide { opacity: 0; transform: scale(.92); pointer-events: none; }
   .card[hidden] { display: none; }
 
+  /* Motion & video previews */
+  .vids-head { margin: 64px 0 18px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+  .vids-head h3 { font-family: var(--display); font-size: 26px; letter-spacing: -.02em; }
+  .vids-head p { color: var(--muted); font-size: 15px; }
+  .vids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 760px) { .vids { grid-template-columns: 1fr; } }
+  .vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .45s var(--ease), box-shadow .45s ease, border-color .3s ease; }
+  .vid:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .vid-frame { position: relative; aspect-ratio: 16 / 9; background: #111018; }
+  .vid-frame video { width: 100%; height: 100%; display: block; object-fit: cover; cursor: pointer; }
+  .vid-live { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--mono); color: #fff; background: rgba(17,16,24,.62); backdrop-filter: blur(6px); padding: 5px 8px; border-radius: 999px; }
+  .vid-live i { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; }
+  .vid.playing .vid-live i { background: #ef4444; animation: blink 1.2s steps(1) infinite; }
+  .vid-sound { position: absolute; right: 12px; bottom: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; color: #fff; background: rgba(17,16,24,.62); backdrop-filter: blur(6px); display: grid; place-items: center; transition: background .2s ease, transform .25s var(--ease); }
+  .vid-sound:hover { transform: scale(1.08); background: var(--accent); }
+  .vid-sound::before { content: ""; width: 18px; height: 18px; background: currentColor;
+    -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4z' fill='black'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E"); }
+  .vid-sound[aria-pressed="true"]::before { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4z' fill='black'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E"); }
+  .vid-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.18); }
+  .vid-bar i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--accent), var(--accent-3)); }
+  .vid figcaption { padding: 16px 20px 18px; display: grid; gap: 2px; }
+  .vid figcaption strong { font-family: var(--display); font-size: 17px; letter-spacing: -.01em; }
+  .vid figcaption span { color: var(--muted); font-size: 13px; }
+
   /* Experience timeline */
   /* --rail = x of the line's center; --pad = space left of the cards. Dots are placed from the same numbers so they stay centered. */
   .timeline { --rail: 12px; --pad: 36px; --dot: 14px; position: relative; display: grid; gap: 20px; padding-left: var(--pad); }
@@ -785,6 +810,49 @@
       </div>
 
       <div class="grid" id="grid"></div>
+
+      <div class="vids-head reveal">
+        <h3>Motion &amp; video</h3>
+        <p>Animated explainers I've made for YouTube. Previews play muted; tap the speaker for sound.</p>
+      </div>
+      <div class="vids">
+        <figure class="vid reveal">
+          <div class="vid-frame">
+            <video src="videos/ei-ep001-lego.mp4" poster="videos/ei-ep001-lego.jpg" muted loop playsinline preload="none" aria-label="Preview: Empire & Influence episode 1, The Brick That Almost Broke"></video>
+            <span class="vid-live" aria-hidden="true"><i></i>Preview · 0:36</span>
+            <button class="vid-sound" type="button" aria-label="Turn sound on" aria-pressed="false"></button>
+            <span class="vid-bar" aria-hidden="true"><i></i></span>
+          </div>
+          <figcaption><strong>The Brick That Almost Broke</strong><span>Empire &amp; Influence · Episode 1 · Animated explainer</span></figcaption>
+        </figure>
+        <figure class="vid reveal" style="--d:.08s">
+          <div class="vid-frame">
+            <video src="videos/ei-ep002-marvel.mp4" poster="videos/ei-ep002-marvel.jpg" muted loop playsinline preload="none" aria-label="Preview: Empire & Influence episode 2, The Heroes Nobody Wanted"></video>
+            <span class="vid-live" aria-hidden="true"><i></i>Preview · 0:38</span>
+            <button class="vid-sound" type="button" aria-label="Turn sound on" aria-pressed="false"></button>
+            <span class="vid-bar" aria-hidden="true"><i></i></span>
+          </div>
+          <figcaption><strong>The Heroes Nobody Wanted</strong><span>Empire &amp; Influence · Episode 2 · Animated explainer</span></figcaption>
+        </figure>
+        <figure class="vid reveal">
+          <div class="vid-frame">
+            <video src="videos/tnu-ep001-moon.mp4" poster="videos/tnu-ep001-moon.jpg" muted loop playsinline preload="none" aria-label="Preview: The Next Unknown, What If the Moon Disappeared?"></video>
+            <span class="vid-live" aria-hidden="true"><i></i>Trailer · 1:04</span>
+            <button class="vid-sound" type="button" aria-label="Turn sound on" aria-pressed="false"></button>
+            <span class="vid-bar" aria-hidden="true"><i></i></span>
+          </div>
+          <figcaption><strong>What If the Moon Disappeared?</strong><span>The Next Unknown · Episode 1 · Trailer</span></figcaption>
+        </figure>
+        <figure class="vid reveal" style="--d:.08s">
+          <div class="vid-frame">
+            <video src="videos/ei-intro.mp4" poster="videos/ei-intro.jpg" muted loop playsinline preload="none" aria-label="Empire & Influence channel intro"></video>
+            <span class="vid-live" aria-hidden="true"><i></i>Full · 0:06</span>
+            <button class="vid-sound" type="button" aria-label="Turn sound on" aria-pressed="false"></button>
+            <span class="vid-bar" aria-hidden="true"><i></i></span>
+          </div>
+          <figcaption><strong>Channel intro</strong><span>Empire &amp; Influence · Logo animation</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -1081,6 +1149,41 @@
       }));
     }, reduce ? 0 : 250);
   }));
+
+  /* ---------- Video previews ---------- */
+  // Play muted while on screen, pause when scrolled away. Sound button: one video with sound at a time.
+  const vids = $$(".vid");
+  const setSound = (v, on) => {
+    const vid = $("video", v), b = $(".vid-sound", v);
+    vid.muted = !on;
+    b.setAttribute("aria-pressed", on);
+    b.setAttribute("aria-label", on ? "Mute" : "Turn sound on");
+  };
+  vids.forEach(v => {
+    const vid = $("video", v), bar = $(".vid-bar", v);
+    vid.addEventListener("play", () => v.classList.add("playing"));
+    vid.addEventListener("pause", () => v.classList.remove("playing"));
+    vid.addEventListener("timeupdate", () => bar.style.setProperty("--p", vid.duration ? vid.currentTime / vid.duration : 0));
+    $(".vid-sound", v).addEventListener("click", () => {
+      const on = vid.muted;
+      vids.forEach(o => { if (o !== v) setSound(o, false); });
+      setSound(v, on);
+      if (on) { vid.currentTime = 0; vid.play().catch(() => {}); }
+    });
+    // clicking the picture pauses / resumes
+    vid.addEventListener("click", () => vid.paused ? vid.play().catch(() => {}) : vid.pause());
+  });
+  // Checked by position (not IntersectionObserver), because the reveal mask hides cards from IO at first.
+  const checkVids = () => vids.forEach(v => {
+    const vid = $("video", v), r = $(".vid-frame", v).getBoundingClientRect();
+    const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > r.height * .5;
+    if (seen && !v.dataset.on) { v.dataset.on = 1; vid.preload = "auto"; vid.play().catch(() => { delete v.dataset.on; }); }
+    else if (!seen && v.dataset.on) { delete v.dataset.on; vid.pause(); setSound(v, false); }
+  });
+  let vidTick = false;
+  addEventListener("scroll", () => { if (!vidTick) { vidTick = true; requestAnimationFrame(() => { checkVids(); vidTick = false; }); } }, { passive: true });
+  addEventListener("resize", checkVids);
+  checkVids();
 
   /* ---------- Hero ---------- */
   // Split headline into words for staggered reveal
